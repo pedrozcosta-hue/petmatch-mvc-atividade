@@ -1,0 +1,12 @@
+@model petmatch_mvc.ViewModels.LoginViewModel
+@{ ViewData["Title"] = "Login"; }
+<div class="auth-card"><div class="paw">🐾</div><h1>Login</h1>
+@if (TempData["Sucesso"] != null) { <p class="success">@TempData["Sucesso"]</p> }
+<form asp-action="Login" method="post">
+    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="Email"></label><input asp-for="Email" autocomplete="email" /><span asp-validation-for="Email" class="validation"></span>
+    <label asp-for="Senha"></label><input asp-for="Senha" autocomplete="current-password" /><span asp-validation-for="Senha" class="validation"></span>
+    <button class="btn btn-outline full auth-submit" type="submit">Sign in</button>
+</form><p class="auth-foot">Não tem uma conta ainda? <a asp-action="Cadastro">Registre-se de graça</a></p></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

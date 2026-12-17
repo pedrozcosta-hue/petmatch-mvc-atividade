@@ -1,0 +1,30 @@
+@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PetMatch</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span>🐾</span> PETMATCH</a>
+    <nav class="main-nav">
+        <a asp-controller="Home" asp-action="Index">Início</a>
+        <a class="muted-link" href="#">Adote</a><a class="muted-link" href="#">ONGs</a><a class="muted-link" href="#">Sobre</a>
+    </nav>
+    <div class="header-action">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @if (User.IsInRole("Admin")) { <a class="btn btn-orange" asp-controller="Admin" asp-action="Index">Administração</a> }
+            <form asp-controller="Conta" asp-action="Logout" method="post"><button class="btn btn-orange" type="submit">Sair</button></form>
+        }
+        else { <a class="btn btn-outline" asp-controller="Conta" asp-action="Cadastro">Cadastro</a><a class="btn btn-orange" asp-controller="Conta" asp-action="Login">Entrar</a> }
+    </div>
+</header>
+<main>@RenderBody()</main>
+<footer class="footer">© @DateTime.Now.Year PetMatch</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

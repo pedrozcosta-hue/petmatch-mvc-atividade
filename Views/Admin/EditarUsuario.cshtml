@@ -1,0 +1,9 @@
+@model petmatch_mvc.Models.Usuario
+@{ ViewData["Title"] = "Editar usuário"; }
+<section class="edit-panel"><div class="paw">🐾</div><h1>Editar usuário</h1><p>Atualize os dados do usuário selecionado</p>
+<form asp-action="EditarUsuario" method="post"><input type="hidden" asp-for="IdUsuario" /><div asp-validation-summary="ModelOnly" class="validation"></div><div class="form-grid">
+<div><label asp-for="Nome"></label><input asp-for="Nome" /><span asp-validation-for="Nome" class="validation"></span></div>
+<div><label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email" class="validation"></span></div>
+<div><label>Tipo da conta</label><select asp-for="TipoUsuario"><option value="Usuario">Usuário</option><option value="Admin">Administrador</option></select></div>
+<div><label>Status da conta</label><select asp-for="Status"><option value="true">Ativo</option><option value="false">Desativado</option></select></div>
+</div><div class="form-actions"><a class="btn btn-outline" asp-action="Usuarios">Cancelar</a><button class="btn btn-orange" type="submit">Salvar alteração</button></div></form></section>

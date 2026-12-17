@@ -1,0 +1,661 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* ========================================
+   1. VARIÁVEIS DO STYLE GUIDE
+======================================== */
+
+:root {
+    --coral: #F47B44;
+    --marrom: #3D3028;
+    --creme: #FFF8F2;
+    --branco: #FFFFFF;
+    --bege: #E8DED6;
+
+    --fonte: 'Poppins', sans-serif;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--marrom);
+    font-family: var(--fonte);
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--marrom);
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+.site-header {
+    min-height: 88px;
+    background: var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    gap: 24px;
+}
+
+.brand {
+    text-decoration: none;
+    color: var(--marrom);
+    font-size: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: var(--coral);
+    font-size: 25px;
+}
+
+.main-nav {
+    display: flex;
+    gap: clamp(24px, 7vw, 105px);
+    align-items: center;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--marrom);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.main-nav .muted-link {
+    cursor: default;
+}
+
+.header-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-action form {
+    margin: 0;
+}
+
+/* ========================================
+   3. BOTÕES
+======================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--marrom);
+    border-radius: var(--radius);
+    padding: 11px 26px;
+    text-decoration: none;
+    font-family: var(--fonte);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-orange {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--branco);
+}
+
+.btn-orange:hover {
+    background: var(--marrom);
+    border-color: var(--marrom);
+    color: var(--branco);
+}
+
+.btn-outline {
+    background: var(--branco);
+    color: var(--marrom);
+}
+
+.btn-outline:hover {
+    background: var(--bege);
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ========================================
+   4. HOME / HERO
+======================================== */
+
+.hero {
+    text-align: center;
+    padding: 95px 20px 55px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 50px);
+    line-height: 1.15;
+    margin: 0 0 24px;
+    color: var(--marrom);
+    font-weight: 700;
+}
+
+.hero > p {
+    font-size: 21px;
+    margin: 0 0 62px;
+}
+
+.search-static {
+    max-width: 705px;
+    height: 60px;
+    margin: 0 auto;
+    background: var(--branco);
+    border: 1px solid var(--bege);
+    border-radius: var(--radius);
+    box-shadow: 0 3px 9px #3D302815;
+    text-align: left;
+    padding: 17px 22px;
+    color: #888;
+    font-size: 15px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 58px;
+}
+
+.filters span {
+    background: var(--bege);
+    color: var(--marrom);
+    padding: 10px 19px;
+    border-radius: var(--radius);
+    font-weight: 500;
+}
+
+/* ========================================
+   5. LISTAGEM DE ANIMAIS NA HOME
+======================================== */
+
+.animals-section {
+    padding: 20px 6% 80px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: var(--marrom);
+    margin: 0;
+    font-weight: 700;
+}
+
+.section-heading span {
+    color: var(--coral);
+    font-weight: 700;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.animal-card {
+    background: var(--branco);
+    border-radius: var(--radius);
+    border: 1px solid var(--bege);
+    box-shadow: 0 4px 15px #3D302825;
+    overflow: hidden;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.animal-card img,
+.animal-placeholder {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.animal-placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 100px;
+    background: var(--branco);
+}
+
+.animal-info {
+    padding: 10px 7px 0;
+}
+
+.animal-info h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.animal-info p {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+.empty-state {
+    background: var(--branco);
+    border-radius: var(--radius);
+    border: 1px solid var(--bege);
+    padding: 30px;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--marrom);
+}
+
+/* ========================================
+   6. LOGIN E CADASTRO
+======================================== */
+
+.auth-card {
+    width: min(650px, calc(100% - 32px));
+    margin: 50px auto 70px;
+    padding: 52px 9% 42px;
+    background: var(--branco);
+    border-radius: var(--radius);
+    border: 1px solid var(--bege);
+    box-shadow: 0 5px 18px #3D302830;
+}
+
+.auth-card h1 {
+    font-size: 29px;
+    font-weight: 700;
+    margin: 12px 0 28px;
+}
+
+.paw {
+    text-align: center;
+    font-size: 54px;
+    color: var(--coral);
+    line-height: 1.3;
+}
+
+.auth-card label,
+.edit-panel label {
+    display: block;
+    font-weight: 500;
+    margin: 16px 0 7px;
+}
+
+.auth-card input,
+.edit-panel input,
+.edit-panel select,
+.search-form input {
+    width: 100%;
+    height: 52px;
+    border: 1px solid var(--marrom);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-family: var(--fonte);
+    font-size: 15px;
+    background: var(--branco);
+    color: var(--marrom);
+    outline: none;
+}
+
+.auth-card input:focus,
+.edit-panel input:focus,
+.edit-panel select:focus,
+.search-form input:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 2px #F47B4425;
+}
+
+.auth-submit {
+    height: 58px;
+    font-size: 18px;
+    margin-top: 34px;
+}
+
+.auth-foot {
+    text-align: center;
+    margin: 26px 0 0;
+}
+
+.auth-foot a,
+.table-wrap a {
+    color: var(--coral);
+    font-weight: 700;
+}
+
+.validation {
+    color: #b42318;
+    font-size: 13px;
+    display: block;
+}
+
+.auth-card .validation ul {
+    padding-left: 18px;
+}
+
+.success {
+    padding: 12px 16px;
+    background: #E8DED6;
+    color: var(--marrom);
+    border-radius: var(--radius);
+}
+
+/* ========================================
+   7. PAINEL ADMINISTRATIVO
+======================================== */
+
+.admin-page {
+    max-width: 1120px;
+    margin: 75px auto;
+    padding: 0 22px;
+}
+
+.admin-page h1,
+.edit-panel h1 {
+    font-size: 31px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.admin-page > p,
+.edit-panel > p {
+    font-size: 19px;
+    margin: 0 0 40px;
+}
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.admin-card {
+    background: var(--branco);
+    border: 1px solid var(--bege);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--marrom);
+    box-shadow: 0 3px 12px #3D302815;
+    transition: .2s ease;
+}
+
+.admin-card:hover {
+    border-color: var(--coral);
+    transform: translateY(-3px);
+}
+
+.admin-card strong {
+    font-size: 40px;
+}
+
+.admin-card b {
+    color: var(--coral);
+}
+
+/* ========================================
+   8. LISTAGEM DE USUÁRIOS E ANIMAIS
+======================================== */
+
+.list-panel {
+    background: var(--branco);
+    border: 1px solid var(--bege);
+    border-radius: var(--radius);
+    padding: 42px;
+    margin-top: 45px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    max-width: 720px;
+    margin-bottom: 40px;
+}
+
+.search-form input {
+    border: 1px solid var(--bege);
+    box-shadow: 0 3px 8px #3D302815;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    text-align: left;
+}
+
+th {
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--marrom);
+}
+
+td {
+    padding: 16px 12px;
+    border-top: 1px solid var(--bege);
+    border-bottom: 1px solid var(--bege);
+    background: var(--branco);
+}
+
+td:first-child {
+    border-left: 1px solid var(--bege);
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+td:last-child {
+    border-right: 1px solid var(--bege);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.list-count {
+    font-weight: 700;
+    margin: 32px 0 0;
+}
+
+/* ========================================
+   9. EDIÇÃO DE USUÁRIO E ANIMAL
+======================================== */
+
+.edit-panel {
+    max-width: 1120px;
+    margin: 65px auto;
+    padding: 45px 7%;
+    background: var(--branco);
+    border-radius: var(--radius);
+    border: 1px solid var(--bege);
+    box-shadow: 0 5px 18px #3D302825;
+}
+
+.edit-panel .paw {
+    margin-bottom: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 42px;
+}
+
+.form-grid label {
+    margin-top: 5px;
+}
+
+.form-grid input,
+.form-grid select {
+    height: 47px;
+}
+
+.form-actions {
+    border-top: 1px solid var(--bege);
+    margin-top: 35px;
+    padding-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.form-actions .btn {
+    min-width: 145px;
+}
+
+.form-actions .btn-orange {
+    min-width: 210px;
+}
+
+/* ========================================
+   10. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 850px) {
+
+    .site-header {
+        padding: 0 20px;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-page {
+        margin: 40px auto;
+    }
+
+    .list-panel {
+        padding: 20px;
+    }
+
+    .edit-panel {
+        margin: 30px 16px;
+        padding: 30px 22px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .site-header {
+        height: auto;
+        min-height: 76px;
+        flex-wrap: wrap;
+        padding: 15px 18px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .header-action {
+        margin-left: auto;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero > p {
+        margin-bottom: 35px;
+    }
+
+    .filters {
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .filters span {
+        padding: 8px 12px;
+    }
+
+    .animals-section {
+        padding: 20px 18px 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .animal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .animal-card img,
+    .animal-placeholder {
+        height: 145px;
+    }
+
+    .animal-info h3 {
+        font-size: 17px;
+    }
+
+    .animal-info p {
+        font-size: 12px;
+    }
+
+    .auth-card {
+        padding: 35px 24px;
+    }
+
+    .admin-cards,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,9 @@
+@model petmatch_mvc.Models.Animal
+@{ ViewData["Title"] = "Editar animal"; }
+<section class="edit-panel"><div class="paw">🐾</div><h1>Editar animal</h1><p>Atualize os dados do pet selecionado</p>
+<form asp-action="EditarAnimal" method="post"><input type="hidden" asp-for="IdAnimal" /><div asp-validation-summary="ModelOnly" class="validation"></div><div class="form-grid">
+<div><label asp-for="Nome"></label><input asp-for="Nome" /></div><div><label asp-for="Idade"></label><input asp-for="Idade" type="number" min="0" /></div>
+<div><label asp-for="Especie"></label><input asp-for="Especie" /></div><div><label asp-for="Raca"></label><input asp-for="Raca" /></div>
+<div><label asp-for="Cidade"></label><input asp-for="Cidade" /></div><div><label asp-for="ImagemUrl">URL da imagem</label><input asp-for="ImagemUrl" /></div>
+<div><label>Disponível para adoção</label><select asp-for="Disponivel"><option value="true">Sim</option><option value="false">Não</option></select></div>
+</div><div class="form-actions"><a class="btn btn-outline" asp-action="Animais">Cancelar</a><button class="btn btn-orange" type="submit">Salvar alteração</button></div></form></section>

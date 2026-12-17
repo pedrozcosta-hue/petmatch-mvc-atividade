@@ -1,0 +1,100 @@
+
+@model IEnumerable<petmatch_mvc.Models.Animal>
+
+@{
+    ViewData["Title"] = "Início";
+}
+
+<section class="hero">
+    <h1>Encontre seu novo melhor amigo</h1>
+    <p>Adote. Ame. Transforme uma vida.</p>
+
+    <div class="search-static">
+        ⌕ &nbsp; Procure por nome ou raça...
+    </div>
+
+    <div class="filters">
+        <span>Todos</span>
+        <span>Cães</span>
+        <span>Gatos</span>
+        <span>Filhotes</span>
+    </div>
+</section>
+
+<section class="animals-section">
+    <div class="section-heading">
+        <h2>Animais disponíveis</h2>
+        <span>Ver todos →</span>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="animal-grid">
+
+            @foreach (var animal in Model)
+            {
+                var raca = (animal.Raca ?? "").Trim().ToLowerInvariant();
+
+                var imagem = raca switch
+                {
+                    "border collie" or "bordercollie" =>
+                        Url.Content("~/imgs/bordercollie.jpg"),
+
+                    "golden retriever" or "golden" =>
+                        Url.Content("~/imgs/golden.jpg"),
+
+                    "labrador" or "labrador retriever" =>
+                        Url.Content("~/imgs/labrador.jpg"),
+
+                    "vira-lata" or "viralata" or "vira lata" =>
+                        Url.Content("~/imgs/viralata.jpg"),
+
+                    _ => !string.IsNullOrWhiteSpace(animal.ImagemUrl)
+                        ? Url.Content(animal.ImagemUrl)
+                        : null
+                };
+
+                <article class="animal-card">
+
+                    @if (!string.IsNullOrEmpty(imagem))
+                    {
+                        <img
+                            src="@imagem"
+                            alt="@animal.Nome"
+                            class="animal-image" />
+                    }
+                    else
+                    {
+                        <div class="animal-placeholder">
+                            🐶
+                        </div>
+                    }
+
+                    <div class="animal-info">
+                        <h3>@animal.Nome</h3>
+
+                        <p>@animal.Raca</p>
+
+                        <p>
+                            @animal.Idade ano(s) / @animal.Cidade
+                        </p>
+
+                        <a class="btn btn-orange full"
+                           asp-controller="Conta"
+                           asp-action="Login">
+                            Adotar
+                        </a>
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+    else
+    {
+        <p class="empty-state">
+            Ainda não há animais disponíveis.
+        </p>
+    }
+</section>

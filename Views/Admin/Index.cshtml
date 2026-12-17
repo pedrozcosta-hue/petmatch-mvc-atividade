@@ -1,0 +1,4 @@
+@model petmatch_mvc.Controllers.AdminResumo
+@{ ViewData["Title"] = "Painel administrativo"; }
+<section class="admin-page"><h1>Painel administrativo</h1><p>Gerencie os cadastros do PetMatch.</p>
+<div class="admin-cards"><a class="admin-card" asp-action="Usuarios"><strong>@Model.Usuarios</strong><span>Usuários cadastrados</span><b>Listar usuários →</b></a><a class="admin-card" asp-action="Animais"><strong>@Model.Animais</strong><span>Animais cadastrados</span><b>Listar animais →</b></a></div></section>

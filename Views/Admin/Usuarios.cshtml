@@ -1,0 +1,8 @@
+@model IEnumerable<petmatch_mvc.Models.Usuario>
+@{ ViewData["Title"] = "Listagem de usuários"; }
+<section class="admin-page"><h1>Listagem de usuários</h1><p>Consulte as contas cadastradas no PetMatch</p>
+@if (TempData["Sucesso"] != null) { <p class="success">@TempData["Sucesso"]</p> }
+<div class="list-panel"><form method="get" class="search-form"><input name="busca" value="@ViewBag.Busca" placeholder="⌕  Procure por nome ou e-mail..." /><button class="btn btn-orange" type="submit">Buscar</button></form>
+<div class="table-wrap"><table><thead><tr><th>Usuário</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var u in Model) { <tr><td>#@u.IdUsuario</td><td>@u.Nome</td><td>@u.Email</td><td>@u.TipoUsuario</td><td>@(u.Status ? "Ativo" : "Desativado")</td><td><a asp-action="EditarUsuario" asp-route-id="@u.IdUsuario">Editar</a></td></tr> }
+</tbody></table></div><p class="list-count">Mostrando @Model.Count() usuário(s)</p></div></section>
